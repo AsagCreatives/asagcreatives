@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP Numbers Website Design &amp; Development Case Study | ASAG Creatives</title>
+<meta name="description" content="ASAG Creatives designed in Figma and custom-coded on Shopify the website for VIP Numbers, a UK store for fancy, gold and cherished mobile numbers.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VIP Numbers: Website Design &amp; Development Case Study | ASAG Creatives">
+<meta property="og:description" content="A gold-and-black Shopify store for premium UK mobile numbers, designed in Figma and custom coded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "CreativeWork", "name": "VIP Numbers website design and development",
+  "creator": { "@type": "Organization", "name": "ASAG Creatives" }, "about": "Shopify store for premium UK mobile numbers" }
+</script>
+
+<style>
+  /* Palette sampled from the VIP Numbers Figma exports */
+  :root {
+    --gold-a: #d4c16c; --gold-b: #a78919;
+    --gold: linear-gradient(90deg, var(--gold-a), var(--gold-b));
+    --black: #141414; --char: #1d1d1d; --cream: #fffbeb; --white: #fff; --line: #e6e1cf; --muted: #6b6b6b;
+    --font: "Inter", system-ui, sans-serif; --cond: "Roboto Condensed", "Arial Narrow", sans-serif;
+    --pad: clamp(20px, 5vw, 72px); --max: 1360px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: #fff; color: var(--black); font-family: var(--font); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.035em; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--gold-b); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .ph { background: #ffe27a; color: #000; padding: 0 .25em; border-radius: 3px; }
+  .gtext { padding-right: .08em; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Top bar: active tab uses the brand's gold ---------- */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 40; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 60px; }
+  .brand { font-weight: 800; letter-spacing: .02em; text-decoration: none; font-size: .98rem; white-space: nowrap; }
+  .top nav { display: flex; align-items: stretch; height: 60px; overflow-x: auto; scrollbar-width: none; }
+  .top nav a { display: flex; align-items: center; padding: 0 clamp(12px, 2.2vw, 28px); text-decoration: none; font-family: var(--cond); font-weight: 500; text-transform: uppercase; font-size: .86rem; letter-spacing: .04em; color: #444; white-space: nowrap; }
+  .top nav a:hover { color: #000; }
+  .top nav a.on { background: var(--gold); color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: var(--gold); color: #1a1400; text-decoration: none; font-weight: 600; font-size: .92rem; border: 0; cursor: pointer; font-family: var(--font); transition: filter .2s, transform .2s; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.dark { background: #000; color: #fff; }
+  .btn.line { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+  .btn.small { padding: 9px 18px; font-size: .85rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; background: #000; color: #fff; padding: 150px 0 90px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 18%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.1) 80%), linear-gradient(0deg, #000 0, transparent 30%); z-index: 1; }
+  .hero .bg { position: absolute; top: 0; right: 0; width: 80%; height: 100%; object-fit: cover; object-position: 0 35%; }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero .logo { width: clamp(90px, 11vw, 150px); margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(3.6rem, 12vw, 10.5rem); line-height: .88; letter-spacing: -0.06em; }
+  .hero .sub { font-size: clamp(1.1rem, 1.9vw, 1.5rem); color: #d6d6d6; max-width: 26ch; line-height: 1.35; margin: 24px 0 30px; }
+  .hero .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 40px 0 0; }
+  .meta li { border: 1px solid rgba(212,193,108,.5); color: #efe6bd; border-radius: 999px; padding: 6px 16px; font-size: .88rem; }
+
+  /* ---------- Number ticker ---------- */
+  .ticker { background: var(--gold); overflow: hidden; padding: 18px 0; }
+  .ttrack { display: flex; gap: 16px; width: max-content; }
+  .js .ttrack { animation: tick 48s linear infinite; }
+  .ticker:hover .ttrack { animation-play-state: paused; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  .nrow { display: flex; align-items: stretch; width: 340px; flex: 0 0 auto; background: #fff; border: 1px solid #d9c878; border-radius: 3px; overflow: hidden; }
+  .nrow .num { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-weight: 700; font-size: .98rem; letter-spacing: -0.01em; gap: 14px; }
+  .nrow .num span:last-child { font-weight: 700; }
+  .nrow .buy { width: 92px; background: var(--gold); color: #fff; font-weight: 600; display: grid; place-items: center; border: 0; font-family: var(--font); font-size: .95rem; cursor: pointer; }
+  .nrow { height: 52px; }
+
+  /* ---------- Shared ---------- */
+  section.band { padding: clamp(64px, 9vw, 130px) 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 48px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 56px); }
+  .head h2 { font-size: clamp(2.2rem, 5.2vw, 4.4rem); line-height: .98; max-width: 14ch; }
+  .head p { color: var(--muted); max-width: 32ch; font-size: 1rem; }
+  .dark { background: var(--black); color: #fff; } .dark .head p { color: #b9b9b9; }
+  .cream { background: var(--cream); }
+
+  /* ---------- Story stage ---------- */
+  .story { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); }
+  .stage-col { position: relative; }
+  .stage { position: sticky; top: 84px; height: calc(100vh - 110px); max-height: 760px; display: flex; align-items: center; }
+  .stage .shell { position: relative; width: 100%; aspect-ratio: 1.34; background: #000; border-radius: 22px; padding: 10px; border: 1px solid #cdbb6b; box-shadow: 0 30px 70px rgba(80,60,0,.22), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .layer { position: absolute; inset: 10px; display: grid; place-items: center; opacity: 0; transition: opacity .5s ease; border-radius: 14px; overflow: hidden; background: #fff; }
+  .layer.on { opacity: 1; }
+  .layer img { width: 100%; }
+  .count { position: absolute; right: 22px; top: 18px; z-index: 3; background: rgba(0,0,0,.78); color: #fff; font-family: var(--cond); font-weight: 700; font-size: .85rem; letter-spacing: .08em; padding: 4px 12px; border-radius: 999px; }
+  .steps { padding: 6vh 0; }
+  .step { min-height: 74vh; display: flex; flex-direction: column; justify-content: center; opacity: .35; transition: opacity .3s; }
+  .step.on { opacity: 1; }
+  .step .k { font-family: var(--cond); font-weight: 700; font-size: .9rem; letter-spacing: .1em; color: var(--gold-b); }
+  .step h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.05; margin: 8px 0 12px; }
+  .step p { color: var(--muted); max-width: 34ch; }
+  .step .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .step .chips span { border: 1px solid #cdbb6b; border-radius: 999px; padding: 4px 14px; font-size: .85rem; background: #fffdf3; }
+  .step img.m { display: none; }
+
+  /* ---------- Number Zone lab ---------- */
+  .lab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
+  .figma { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #333; }
+  .figma img { width: 100%; }
+  .tag { display: inline-block; font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .tag.a { background: #2a2a2a; color: #d4c16c; } .tag.b { background: var(--gold); color: #1a1400; }
+  .code { background: #fff; color: var(--black); border-radius: 16px; padding: clamp(18px, 2.4vw, 32px); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .sel { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #bbb; border-radius: 999px; padding: 7px 16px; font-size: .88rem; background: #fff; }
+  .sel::after { content: ""; border: 4px solid transparent; border-top-color: #444; margin-top: 4px; }
+  .chipbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); min-height: 52px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #888; border-radius: 999px; padding: 5px 8px 5px 16px; font-size: .86rem; font-weight: 600; background: #fff; }
+  .chip button { width: 20px; height: 20px; border-radius: 50%; border: 0; background: #eee; cursor: pointer; font-size: .8rem; line-height: 1; }
+  .chip button:hover { background: #ddd; }
+  .clear { border: 0; background: #d0d0d0; border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: .85rem; cursor: pointer; font-family: var(--font); }
+  .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 1px solid #222; border-radius: 16px; padding: 14px; }
+  .rows .nrow { width: auto; }
+  .pager { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .pager span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #aaa; display: grid; place-items: center; font-size: .68rem; font-weight: 700; }
+  .pager span.on { background: var(--gold); border-color: transparent; color: #fff; }
+  .hint { font-size: .85rem; color: #b9b9b9; margin-top: 14px; }
+
+  /* ---------- Palette ---------- */
+  .gbar { height: clamp(90px, 14vw, 170px); border-radius: 20px; background: var(--gold); display: flex; align-items: flex-end; justify-content: space-between; padding: 16px 22px; color: #1a1400; font-weight: 600; font-size: .9rem; }
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .sw div { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; font-size: .85rem; }
+  .sw i { display: block; height: 90px; } .sw b { display: block; padding: 10px 14px 0; font-weight: 700; } .sw span { display: block; padding: 0 14px 12px; color: var(--muted); }
+
+  /* ---------- Photography mosaic ---------- */
+  .mosaic { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(60px, 7.2vw, 104px); gap: 14px; }
+  .mosaic figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; position: relative; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .mosaic figure:hover img { transform: scale(1.05); }
+  .m1 { grid-column: 1 / 8; grid-row: 1 / 5; } .m2 { grid-column: 8 / 13; grid-row: 1 / 4; } .m3 { grid-column: 8 / 13; grid-row: 4 / 8; }
+  .m4 { grid-column: 1 / 5; grid-row: 5 / 8; } .m5 { grid-column: 5 / 8; grid-row: 5 / 10; } .m6 { grid-column: 8 / 13; grid-row: 8 / 10; } .m7 { grid-column: 1 / 5; grid-row: 8 / 10; }
+
+  /* ---------- Build + outcome ---------- */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .flow .node { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px 28px; font-weight: 800; font-size: clamp(1.3rem, 2.6vw, 2rem); letter-spacing: -0.03em; }
+  .flow .node small { display: block; font-weight: 400; font-size: .85rem; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+  .flow .arr { font-size: 1.6rem; color: var(--gold-b); }
+  .out { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .out > div { border: 1px solid #333; border-radius: 20px; padding: clamp(20px, 3vw, 34px); background: #1b1b1b; }
+  .out .n { font-weight: 800; font-size: clamp(2.8rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -0.05em; }
+  .out .l { margin-top: 10px; color: #c8c8c8; font-size: .92rem; }
+  .cta { text-align: center; padding: clamp(80px, 12vw, 180px) 0; background: #000; color: #fff; }
+  .cta h2 { font-size: clamp(2.4rem, 7vw, 6.2rem); line-height: .95; max-width: 13ch; margin: 0 auto 32px; }
+  .cta .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  footer.site { background: var(--black); color: #9a9a9a; padding: 28px 0 40px; font-size: .88rem; border-top: 1px solid #2a2a2a; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+  footer.site a { text-decoration: none; } footer.site a:hover { text-decoration: underline; }
+
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .top nav { display: none; }
+    .story { display: block; }
+    .stage { display: none; }
+    .step { min-height: 0; opacity: 1; padding: 34px 0; border-top: 1px solid var(--line); }
+    .step img.m { display: block; width: 100%; border-radius: 14px; border: 1px solid #cdbb6b; margin-bottom: 18px; }
+    .lab { grid-template-columns: 1fr; }
+    .rows { grid-template-columns: 1fr; }
+    .sw { grid-template-columns: 1fr 1fr; }
+    .out { grid-template-columns: 1fr 1fr; }
+    .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
+    .m1, .m2, .m3, .m4, .m5, .m6, .m7 { grid-column: auto; grid-row: auto; } .m1 { grid-column: 1 / 3; grid-row: span 2; } .m5 { grid-row: span 2; }
+    .nrow { width: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } .js .ttrack { animation: none; } .ticker { overflow-x: auto; }
+    .layer { transition: none; } .js .rv { opacity: 1; transform: none; transition: none; } .mosaic img, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">ASAG CREATIVES</span>
+    <nav aria-label="Sections">
+      <a href="#top" class="on">Overview</a><a href="#story">Homepage</a><a href="#zone">Number Zone</a><a href="#look">Look</a><a href="#outcome">Outcome</a>
+    </nav>
+    <a class="btn small" href="#" onclick="parent.go('case-nano');return false">Next case study</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <img class="bg" src="../img/img-46b306.webp" width="1280" height="578" alt="" aria-hidden="true">
+    <div class="wrap">
+      <img class="logo" src="../img/vip-mobile-numbers-logo-79afff.webp" width="527" height="364" alt="VIP Mobile Numbers logo">
+      <h1><span class="gtext">VIP</span><br>Numbers</h1>
+      <p class="sub">A premium mobile number store, designed in Figma and custom-coded on Shopify.</p>
+      <div class="acts">
+        <a class="btn" href="#story">See the design</a>
+        <a class="btn line" href="#zone">Number Zone</a>
+      </div>
+      <ul class="meta"><li>Figma</li><li>Custom code</li><li>Shopify</li><li>UK mobile numbers</li></ul>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ttrack">
+      <div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div>
+    </div>
+  </div>
+
+  <!-- Story -->
+  <section class="band" id="story">
+    <div class="wrap">
+      <div class="head rv"><h2>The homepage, scene by scene</h2><p>Scroll to move through the design.</p></div>
+      <div class="story">
+        <div class="stage-col">
+          <div class="stage" aria-hidden="true">
+            <div class="shell">
+              <div class="count" id="count">01 / 07</div>
+              <div class="layer on"><img src="../img/vip-numbers-homepage-hero-with-create-my-a6f0ad.webp" width="1600" height="1195" alt="VIP Numbers homepage hero with Create my number and Search number buttons, Trustpilot rating and trust bar"></div>
+              <div class="layer"><img src="../img/shop-by-price-fancy-gold-and-cherished-t-c423f4.webp" width="1600" height="880" alt="Shop by price: Fancy, Gold and Cherished tiers"></div>
+              <div class="layer"><img src="../img/shop-by-type-111111-000000-123456-and-al-9e75b7.webp" width="1600" height="693" alt="Shop by type: 111111, 000000, 123456 and ALL"></div>
+              <div class="layer"><img src="../img/full-width-banner-easy-special-numbers-w-ee992e.webp" width="1600" height="925" alt="Full-width banner: Easy Special Numbers with a crowned SIM card"></div>
+              <div class="layer"><img src="../img/what-we-offer-uk-network-logos-15ad37.webp" width="1600" height="781" alt="What we offer: UK network logos"></div>
+              <div class="layer"><img src="../img/create-your-own-mobile-number-711247.webp" width="1600" height="662" alt="Create your own mobile number"></div>
+              <div class="layer"><img src="../img/frequently-asked-questions-on-a-cream-ba-478b09.webp" width="1600" height="925" alt="Frequently asked questions on a cream background"></div>
+            </div>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step on" data-i="0"><span class="k">01</span><h3>A hero that starts the order</h3><p>Two clear buttons, a Trustpilot rating, and a trust bar right underneath.</p><div class="chips"><span>Create my number</span><span>Search number</span></div></article>
+          <article class="step" data-i="1"><span class="k">02</span><h3>Shop by price</h3><p>Three tiers, each with its own gold arrow button.</p><div class="chips"><span>Fancy up to £500</span><span>Gold up to £1000</span><span>Cherished £1000+</span></div></article>
+          <article class="step" data-i="2"><span class="k">03</span><h3>Shop by type</h3><p>Pattern shortcuts for people who know the digits they want.</p><div class="chips"><span>111111</span><span>000000</span><span>123456</span><span>ALL</span></div></article>
+          <article class="step" data-i="3"><span class="k">04</span><h3>A crowned moment</h3><p>A full-bleed black banner makes “Easy Special Numbers” feel premium.</p></article>
+          <article class="step" data-i="4"><span class="k">05</span><h3>Every UK network</h3><p>Eight network logos show the numbers work wherever you are.</p></article>
+          <article class="step" data-i="5"><span class="k">06</span><h3>Create your own</h3><p>A bright, friendly section for the custom number route.</p></article>
+          <article class="step" data-i="6"><span class="k">07</span><h3>Answers on cream</h3><p>A warm cream FAQ band with expandable questions.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Number Zone -->
+  <section class="band dark" id="zone">
+    <div class="wrap">
+      <div class="head rv"><h2>Number Zone</h2><p>Four filters, active chips and rows built for scanning.</p></div>
+      <div class="lab rv">
+        <div>
+          <span class="tag a">Figma design</span>
+          <div class="figma"><img src="../img/figma-design-of-the-number-zone-page-fil-67972c.webp" width="1600" height="1853" alt="Figma design of the Number Zone page: filters, active chips, a two-column list of numbers with prices and gold Buy buttons, and pagination" loading="lazy"></div>
+        </div>
+        <div>
+          <span class="tag b">Rebuilt in code</span>
+          <div class="code">
+            <div class="filters" aria-hidden="true"><span class="sel">Uploaded time</span><span class="sel">Price</span><span class="sel">Number Type</span><span class="sel">Sequence</span></div>
+            <div class="chipbar" id="chips"></div>
+            <div class="rows">
+              <div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div><div class="nrow"><div class="num"><span>077722060001</span><span>£699</span></div><span class="buy">Buy</span></div>
+            </div>
+            <div class="pager" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>62</span></div>
+          </div>
+          <p class="hint">Try it: remove a chip, clear them all, then reset. The numbers shown are the sample ones from the Figma design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Look -->
+  <section class="band cream" id="look">
+    <div class="wrap">
+      <div class="head rv"><h2>Gold, black and cream</h2><p>One gradient does the heavy lifting.</p></div>
+      <div class="rv">
+        <div class="gbar"><span>#D4C16C</span><span>#A78919</span></div>
+        <div class="sw">
+          <div><i style="background:#141414"></i><b>Black</b><span>#141414</span></div>
+          <div><i style="background:#1d1d1d"></i><b>Charcoal</b><span>#1D1D1D</span></div>
+          <div><i style="background:#fffbeb"></i><b>Cream</b><span>#FFFBEB</span></div>
+          <div><i style="background:#ffffff"></i><b>White</b><span>#FFFFFF</span></div>
+        </div>
+      </div>
+      <div class="mosaic rv" style="margin-top:clamp(40px,6vw,80px)">
+        <figure class="m1"><img src="../img/a-hand-holding-a-gold-sim-card-06e87b.webp" width="1200" height="750" alt="A hand holding a gold SIM card" loading="lazy"></figure>
+        <figure class="m2"><img src="../img/woman-in-an-orange-hoodie-holding-a-phon-c3fb19.webp" width="1200" height="800" alt="Woman in an orange hoodie holding a phone" loading="lazy"></figure>
+        <figure class="m3"><img src="../img/a-crowned-sim-card-d40691.webp" width="1000" height="1000" alt="A crowned SIM card" loading="lazy"></figure>
+        <figure class="m4"><img src="../img/sim-card-and-tray-on-a-dark-surface-fae2e8.webp" width="1200" height="734" alt="SIM card and tray on a dark surface" loading="lazy"></figure>
+        <figure class="m5"><img src="../img/vintage-rotary-telephone-on-marble-59d01f.webp" width="1200" height="1799" alt="Vintage rotary telephone on marble" loading="lazy"></figure>
+        <figure class="m6"><img src="../img/uk-network-logos-73fcd2.webp" width="900" height="429" alt="UK network logos" loading="lazy"></figure>
+        <figure class="m7"><img src="../img/img-46b306.webp" width="1280" height="578" alt="Phone with SIM card on a dark surface" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Build -->
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><h2>From Figma to Shopify</h2><p>Designed first, then coded by hand.</p></div>
+      <div class="flow rv">
+        <div class="node">Figma<small>Home and Number Zone designed</small></div><span class="arr">→</span>
+        <div class="node">Custom code<small>Built to match the design</small></div><span class="arr">→</span>
+        <div class="node">Shopify<small>Custom-coded store</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outcome -->
+  <section class="band dark" id="outcome">
+    <div class="wrap">
+      <div class="head rv"><h2>What the design delivers</h2><p>Everything counted here is in the design.</p></div>
+      <div class="out rv">
+        <div><div class="n gtext">3</div><div class="l">Price tiers on the homepage</div></div>
+        <div><div class="n gtext">4</div><div class="l">Number-type shortcuts</div></div>
+        <div><div class="n gtext">4</div><div class="l">Filters in Number Zone</div></div>
+        <div><div class="n gtext">8</div><div class="l">UK networks shown</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>More <span class="gtext">projects</span> to see</h2>
+      <div class="acts">
+        <a class="btn" href="#" onclick="parent.go('case-nano');return false">Next: Nano Tech</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>ASAG Creatives</span>
+    <span>&copy; <span id="y">2026</span> ASAG Creatives. VIP Numbers designs and logo belong to their owner.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Duplicate ticker for a seamless loop
+  (function () {
+    var t = document.querySelector('.ttrack');
+    if (t) [].slice.call(t.children).forEach(function (n) { t.appendChild(n.cloneNode(true)); });
+  })();
+
+  // Story stage: switch the screen as each step scrolls into view
+  (function () {
+    var steps = [].slice.call(document.querySelectorAll('.step'));
+    var layers = [].slice.call(document.querySelectorAll('.layer'));
+    var count = document.getElementById('count');
+    // Mobile: show each screen inside its step
+    steps.forEach(function (s, i) {
+      var src = layers[i] && layers[i].querySelector('img');
+      if (!src) return;
+      var m = document.createElement('img'); m.className = 'm'; m.src = src.src; m.alt = src.alt; s.insertBefore(m, s.firstChild);
+    });
+    function set(i) {
+      steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
+      count.textContent = ('0' + (i + 1)).slice(-2) + ' / 0' + steps.length;
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(steps.indexOf(e.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  })();
+
+  // Number Zone chips
+  (function () {
+    var bar = document.getElementById('chips'), base = ['000', '111', '000', '111'];
+    function render(list) {
+      bar.innerHTML = '';
+      list.forEach(function (t, i) {
+        var c = document.createElement('span'); c.className = 'chip'; c.textContent = t + ' ';
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Remove ' + t); b.innerHTML = '&times;';
+        b.addEventListener('click', function () { var l = list.slice(); l.splice(i, 1); render(l); });
+        c.appendChild(b); bar.appendChild(c);
+      });
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'clear';
+      if (list.length) { x.textContent = 'Clear All'; x.addEventListener('click', function () { render([]); }); }
+      else { x.textContent = 'Reset filters'; x.addEventListener('click', function () { render(base.slice()); }); }
+      bar.appendChild(x);
+    }
+    render(base.slice());
+  })();
+
+  // Scroll reveal + top nav highlight
+  (function () {
+    var rv = [].slice.call(document.querySelectorAll('.rv'));
+    if (!('IntersectionObserver' in window)) { rv.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .1 });
+    rv.forEach(function (e) { io.observe(e); });
+    var links = [].slice.call(document.querySelectorAll('.top nav a')), map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && map[e.target.id]) { links.forEach(function (a) { a.classList.remove('on'); }); map[e.target.id].classList.add('on'); } }); }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io2.observe(el); });
+  })();
+</script>
+</body>
+</html>
